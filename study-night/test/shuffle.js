@@ -22,22 +22,17 @@ describe("shuffle()", () => {
     });
   });
 
-  it("should rearrange the indexes of the array (shuffle changes element order)", () => {
-    // Run shuffle many times to reduce probability of false negative
-    // (a correctly shuffled array could occasionally match the original)
+  it("should use Math.random to choose swap indexes", () => {
     const input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    let changedAtLeastOnce = false;
+    const originalRandom = Math.random;
 
-    for (let attempt = 0; attempt < 10; attempt++) {
+    try {
+      Math.random = () => 0;
       const result = shuffle([...input]);
-      const unchanged = result.every((val, idx) => val === input[idx]);
-      if (!unchanged) {
-        changedAtLeastOnce = true;
-        break;
-      }
+      expect(result).to.deep.equal([2, 3, 4, 5, 6, 7, 8, 9, 10, 1]);
+    } finally {
+      Math.random = originalRandom;
     }
-
-    expect(changedAtLeastOnce).to.be.true;
   });
 
   it("should return the same single-element array unchanged", () => {

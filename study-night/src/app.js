@@ -31,6 +31,24 @@ const navLinks = {
   about: document.getElementById("nav-about"),
 };
 
+const addCardForm = document.getElementById("add-card-form");
+const inputCardFront = document.getElementById("input-card-front");
+const inputCardBack = document.getElementById("input-card-back");
+const selectCardSet = document.getElementById("select-card-set");
+
+/**
+ * Populates the set selector dropdown with current card sets.
+ */
+const populateSetSelector = () => {
+  selectCardSet.innerHTML = '<option value="">-- Select a Set --</option>';
+  cardSets.forEach((set) => {
+    const option = document.createElement("option");
+    option.value = set.id;
+    option.textContent = set.title;
+    selectCardSet.appendChild(option);
+  });
+};
+
 /**
  * Shows the specified page and highlights the matching nav link.
  * @param {string} pageName - Key of the page to show.
@@ -147,6 +165,7 @@ createSetForm.addEventListener("submit", (e) => {
 
   cardSets.push(newSet);
   saveState();
+  populateSetSelector();
 
   inputSetTitle.value = "";
   inputSetDescription.value = "";
@@ -155,25 +174,6 @@ createSetForm.addEventListener("submit", (e) => {
   showPage("sets");
   renderSetsPage();
 });
-
-// --- Add Card Form ---
-const addCardForm = document.getElementById("add-card-form");
-const inputCardFront = document.getElementById("input-card-front");
-const inputCardBack = document.getElementById("input-card-back");
-const selectCardSet = document.getElementById("select-card-set");
-
-/**
- * Populates the set selector dropdown with current card sets.
- */
-const populateSetSelector = () => {
-  selectCardSet.innerHTML = '<option value="">-- Select a Set --</option>';
-  cardSets.forEach((set) => {
-    const option = document.createElement("option");
-    option.value = set.id;
-    option.textContent = set.title;
-    selectCardSet.appendChild(option);
-  });
-};
 
 addCardForm.addEventListener("submit", (e) => {
   e.preventDefault();

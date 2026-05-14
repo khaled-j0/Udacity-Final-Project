@@ -6,12 +6,21 @@
 describe("Navigation", () => {
   // Visit the app before each test
   beforeEach(() => {
-    cy.visit("http://localhost:1234");
+    cy.visit("/", {
+      onBeforeLoad(win) {
+        win.localStorage.clear();
+      },
+    });
   });
 
   it("should display the Home page by default on load", () => {
     cy.get("[data-cy=page-home]").should("be.visible");
     cy.get("[data-cy=nav-home]").should("have.class", "active");
+    cy.get("[data-cy=home-page-image]")
+      .should("be.visible")
+      .and(($img) => {
+        expect($img[0].naturalWidth).to.be.greaterThan(0);
+      });
   });
 
   it("should navigate to the Card Sets page when clicking 'Card Set' in the side menu", () => {

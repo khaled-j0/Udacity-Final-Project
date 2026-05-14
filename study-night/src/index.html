@@ -32,8 +32,16 @@
       <!-- Home Page -->
       <section id="page-home" class="page active" data-cy="page-home">
         <div class="hero">
-          <h2>Welcome to Study Night</h2>
-          <p>Create, organize, and study your flashcard sets with ease. Build a set below or browse your existing ones.</p>
+          <div class="hero-copy">
+            <h2>Welcome to Study Night</h2>
+            <p>Create, organize, and study your flashcard sets with ease. Build a set below or browse your existing ones.</p>
+          </div>
+          <img
+            id="home-page-image"
+            data-cy="home-page-image"
+            src="./images/homePage.png"
+            alt="Study cards and notes on a desk"
+          />
         </div>
 
         <!-- Create Set Form -->
@@ -105,7 +113,7 @@
         <!-- Set detail view (hidden by default) -->
         <div id="set-detail" class="hidden" data-cy="set-detail">
           <div class="detail-header">
-            <button id="btn-back-to-sets" data-cy="btn-back-to-sets">← Back to Sets</button>
+            <button id="btn-back-to-sets" data-cy="btn-back-to-sets">Back to Sets</button>
             <h3 id="detail-title" data-cy="detail-title"></h3>
             <button id="btn-shuffle" data-cy="btn-shuffle">Shuffle</button>
           </div>
@@ -124,7 +132,7 @@
             shuffle them for a randomized review, and flip each card to reveal the answer.
           </p>
           <p>
-            Built with vanilla JavaScript, HTML, and CSS — no heavy frameworks needed.
+            Built with vanilla JavaScript, HTML, and CSS - no heavy frameworks needed.
           </p>
           <h3>How to Use</h3>
           <ol>

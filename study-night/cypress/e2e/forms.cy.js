@@ -6,7 +6,11 @@
 
 describe("Create Set Form", () => {
   beforeEach(() => {
-    cy.visit("http://localhost:1234");
+    cy.visit("/", {
+      onBeforeLoad(win) {
+        win.localStorage.clear();
+      },
+    });
   });
 
   // --- Happy Path ---
@@ -40,20 +44,25 @@ describe("Create Set Form", () => {
     cy.get(".error-message").should("contain.text", "empty");
   });
 
-  // --- Unhappy Path: both fields empty ---
-  it("should show errors for both fields when the form is submitted completely empty", () => {
-    cy.get("[data-cy=input-set-title]").clear();
-    cy.get("[data-cy=input-set-description]").clear();
+  // --- Unhappy Path: empty strings ---
+  it("should show errors when the Create Set form is submitted with empty strings", () => {
+    cy.get("[data-cy=input-set-title]").type("   ");
+    cy.get("[data-cy=input-set-description]").type("   ");
     cy.get("[data-cy=btn-create-set]").click();
 
     cy.get(".error-message").should("have.length.at.least", 2);
+    cy.get("[data-cy=page-home]").should("be.visible");
   });
 });
 
 describe("Add Card Form", () => {
   beforeEach(() => {
     // Visit and create a set first so the dropdown has an option
-    cy.visit("http://localhost:1234");
+    cy.visit("/", {
+      onBeforeLoad(win) {
+        win.localStorage.clear();
+      },
+    });
     cy.get("[data-cy=input-set-title]").type("Card Test Set");
     cy.get("[data-cy=input-set-description]").type("Set for card tests");
     cy.get("[data-cy=btn-create-set]").click();
@@ -71,6 +80,12 @@ describe("Add Card Form", () => {
 
     // After adding, app navigates to Sets page
     cy.get("[data-cy=page-sets]").should("be.visible");
+    cy.get("[data-cy=set-item]").contains("Card Test Set").click();
+    cy.get("[data-cy=set-detail]").should("be.visible");
+    cy.get("[data-cy=flashcard]").should("contain.text", "What is 2 + 2?");
+    cy.get("[data-cy=flashcard]").click();
+    cy.get("[data-cy=flashcard]").should("have.class", "flipped");
+    cy.get("[data-cy=card-back]").should("contain.text", "4");
   });
 
   // --- Unhappy Path: empty card front ---

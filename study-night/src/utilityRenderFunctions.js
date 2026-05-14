@@ -40,13 +40,16 @@ const createCardElement = (card, index) => {
   const cardEl = document.createElement("div");
   cardEl.classList.add("card");
   cardEl.setAttribute("data-index", index);
+  cardEl.setAttribute("data-cy", "flashcard");
 
   const front = document.createElement("div");
   front.classList.add("card-front");
+  front.setAttribute("data-cy", "card-front");
   front.textContent = card.front;
 
   const back = document.createElement("div");
   back.classList.add("card-back");
+  back.setAttribute("data-cy", "card-back");
   back.textContent = card.back;
 
   cardEl.appendChild(front);
@@ -73,6 +76,7 @@ const renderCardSets = (sets, container, onSelect) => {
     const item = document.createElement("div");
     item.classList.add("set-item");
     item.setAttribute("data-id", set.id);
+    item.setAttribute("data-cy", "set-item");
 
     const title = document.createElement("h3");
     title.textContent = set.title;
