@@ -8,6 +8,7 @@
   "scripts": {
     "start": "parcel",
     "build": "parcel build --public-url ./",
+    "cypress": "start-server-and-test start http://localhost:1234 \"cypress run\"",
     "gulp": "node_modules/.bin/gulp",
     "test": "mocha test/**/*.js"
   },
@@ -21,6 +22,7 @@
     "gulp-cli": "^3.0.0",
     "gulp-shell": "^0.8.0",
     "mocha": "^10.2.0",
-    "parcel": "^2.12.0"
+    "parcel": "^2.12.0",
+    "start-server-and-test": "^2.0.3"
   }
 }

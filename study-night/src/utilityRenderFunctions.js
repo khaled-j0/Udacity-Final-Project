@@ -17,7 +17,7 @@ const renderError = (inputEl, message) => {
 
   const error = document.createElement("p");
   error.classList.add("error-message");
-  error.setAttribute("data-cy", "error-message");
+  error.setAttribute("data-cy", "error-message"); 
   error.textContent = message;
   inputEl.insertAdjacentElement("afterend", error);
 };
