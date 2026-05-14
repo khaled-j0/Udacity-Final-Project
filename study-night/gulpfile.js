@@ -3,7 +3,7 @@
  * Gulp task automation for Study Night.
  *
  * Tasks:
- *  - default  : Build and serve the app with Parcel (npm run gulp)
+ *  - default  : Build the app with Parcel (npm run gulp)
  *  - test     : Run Mocha unit tests (npm run gulp test)
  *  - e2e      : Run Cypress end-to-end tests (npm run gulp e2e)
  *              Note: Parcel must be running in a separate terminal before executing e2e.
@@ -12,8 +12,8 @@
 import gulp from "gulp";
 import shell from "gulp-shell";
 
-// Build and serve the project with Parcel
-const build = shell.task("npx parcel src/index.html --dist-dir dist");
+// Build the project with Parcel
+const build = shell.task("npx parcel build src/index.html --dist-dir dist --public-url ./");
 
 // Run Mocha unit tests
 const test = shell.task("npx mocha test/**/*.js --exit");

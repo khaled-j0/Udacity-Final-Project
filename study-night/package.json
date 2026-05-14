@@ -6,8 +6,8 @@
   "type": "module",
   "source": "src/index.html",
   "scripts": {
-    "start": "parcel --no-cache",
-    "build": "parcel build --no-cache",
+    "start": "parcel",
+    "build": "parcel build --public-url ./",
     "gulp": "node_modules/.bin/gulp",
     "test": "mocha test/**/*.js"
   },
