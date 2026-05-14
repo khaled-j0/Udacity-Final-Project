@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Night</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <!-- Side Navigation -->
+    <nav class="sidebar">
+      <div class="logo">
+        <h1>Study Night</h1>
+        <p>Your flashcard companion</p>
+      </div>
+      <ul class="nav-list">
+        <li>
+          <a href="#" id="nav-home" data-cy="nav-home" class="nav-link active">Home</a>
+        </li>
+        <li>
+          <a href="#" id="nav-sets" data-cy="nav-sets" class="nav-link">Card Sets</a>
+        </li>
+        <li>
+          <a href="#" id="nav-about" data-cy="nav-about" class="nav-link">About</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- Home Page -->
+      <section id="page-home" class="page active" data-cy="page-home">
+        <div class="hero">
+          <h2>Welcome to Study Night</h2>
+          <p>Create, organize, and study your flashcard sets with ease. Build a set below or browse your existing ones.</p>
+        </div>
+
+        <!-- Create Set Form -->
+        <div class="form-section">
+          <h3>Create a New Card Set</h3>
+          <form id="create-set-form" data-cy="create-set-form" novalidate>
+            <div class="form-group">
+              <label for="input-set-title">Set Title</label>
+              <input
+                type="text"
+                id="input-set-title"
+                data-cy="input-set-title"
+                placeholder="e.g. JavaScript Basics"
+              />
+            </div>
+            <div class="form-group">
+              <label for="input-set-description">Description</label>
+              <input
+                type="text"
+                id="input-set-description"
+                data-cy="input-set-description"
+                placeholder="e.g. Core JS concepts"
+              />
+            </div>
+            <button type="submit" data-cy="btn-create-set">Create Set</button>
+          </form>
+        </div>
+
+        <!-- Add Card Form -->
+        <div class="form-section">
+          <h3>Add a Card to a Set</h3>
+          <form id="add-card-form" data-cy="add-card-form" novalidate>
+            <div class="form-group">
+              <label for="select-card-set">Select Set</label>
+              <select id="select-card-set" data-cy="select-card-set">
+                <option value="">-- Select a Set --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-card-front">Card Front</label>
+              <input
+                type="text"
+                id="input-card-front"
+                data-cy="input-card-front"
+                placeholder="Question or term"
+              />
+            </div>
+            <div class="form-group">
+              <label for="input-card-back">Card Back</label>
+              <input
+                type="text"
+                id="input-card-back"
+                data-cy="input-card-back"
+                placeholder="Answer or definition"
+              />
+            </div>
+            <button type="submit" data-cy="btn-add-card">Add Card</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Card Sets Page -->
+      <section id="page-sets" class="page" data-cy="page-sets">
+        <h2>Card Sets</h2>
+
+        <!-- Set list -->
+        <div id="sets-container" data-cy="sets-container"></div>
+
+        <!-- Set detail view (hidden by default) -->
+        <div id="set-detail" class="hidden" data-cy="set-detail">
+          <div class="detail-header">
+            <button id="btn-back-to-sets" data-cy="btn-back-to-sets">← Back to Sets</button>
+            <h3 id="detail-title" data-cy="detail-title"></h3>
+            <button id="btn-shuffle" data-cy="btn-shuffle">Shuffle</button>
+          </div>
+          <div id="cards-container" data-cy="cards-container"></div>
+        </div>
+      </section>
+
+      <!-- About Page -->
+      <section id="page-about" class="page" data-cy="page-about">
+        <div class="aboutContainer">
+          <h2>About Study Night</h2>
+          <img src="./images/study.svg" alt="Person studying with books" />
+          <p>
+            Study Night is a simple, lightweight flashcard application designed to help students
+            and lifelong learners organize their study materials. Create card sets, add flashcards,
+            shuffle them for a randomized review, and flip each card to reveal the answer.
+          </p>
+          <p>
+            Built with vanilla JavaScript, HTML, and CSS — no heavy frameworks needed.
+          </p>
+          <h3>How to Use</h3>
+          <ol>
+            <li>Go to <strong>Home</strong> and create a new card set.</li>
+            <li>Add cards to your set using the Add a Card form.</li>
+            <li>Navigate to <strong>Card Sets</strong> to browse your sets.</li>
+            <li>Click a set to view its cards, then click any card to flip it!</li>
+          </ol>
+        </div>
+      </section>
+
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

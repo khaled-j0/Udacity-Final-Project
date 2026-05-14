@@ -1,0 +1,359 @@
+/* ==============================================
+   Study Night - Main Stylesheet
+   Selectors are kept simple (max 2 levels deep)
+   to ensure maintainability and performance.
+   ============================================== */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #2d3748;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- Sidebar Navigation --- */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background-color: #2b4c7e;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+
+.logo h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.logo p {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  margin-bottom: 2rem;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #cce0ff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #3a6199;
+  color: #fff;
+}
+
+.nav-link.active {
+  background-color: #fff;
+  color: #2b4c7e;
+  font-weight: 600;
+}
+
+/* --- Main Content Area --- */
+.content {
+  margin-left: 220px;
+  padding: 2rem;
+  flex: 1;
+}
+
+/* --- Page Visibility --- */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Hero Section --- */
+.hero {
+  background-color: #2b4c7e;
+  color: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.hero h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* --- Form Sections --- */
+.form-section {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #2b4c7e;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #4a5568;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #2d3748;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2b4c7e;
+}
+
+/* --- Buttons --- */
+button {
+  padding: 0.6rem 1.4rem;
+  background-color: #2b4c7e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #3a6199;
+}
+
+/* --- Error Messages --- */
+.error-message {
+  color: #e53e3e;
+  font-size: 0.82rem;
+  margin-top: 0.3rem;
+}
+
+/* --- Card Sets List --- */
+#sets-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.set-item {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.set-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.set-item h3 {
+  font-size: 1rem;
+  color: #2b4c7e;
+  margin-bottom: 0.4rem;
+}
+
+.set-item p {
+  font-size: 0.85rem;
+  color: #718096;
+  margin-bottom: 0.6rem;
+}
+
+.card-count {
+  font-size: 0.78rem;
+  background-color: #ebf4ff;
+  color: #2b4c7e;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+}
+
+/* --- Set Detail View --- */
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-header h3 {
+  flex: 1;
+  font-size: 1.3rem;
+}
+
+/* --- Flashcards --- */
+#cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  position: relative;
+  height: 160px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+/* Card flip uses CSS 3D transforms */
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  backface-visibility: hidden;
+  transition: transform 0.5s ease;
+}
+
+.card-front {
+  background-color: #2b4c7e;
+  color: #fff;
+  transform: rotateY(0deg);
+}
+
+.card-back {
+  background-color: #ebf4ff;
+  color: #2b4c7e;
+  transform: rotateY(180deg);
+}
+
+.card.flipped .card-front {
+  transform: rotateY(-180deg);
+}
+
+.card.flipped .card-back {
+  transform: rotateY(0deg);
+}
+
+/* --- About Page --- */
+.aboutContainer {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  max-width: 700px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.aboutContainer h2 {
+  color: #2b4c7e;
+  margin-bottom: 1rem;
+}
+
+.aboutContainer img {
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin: 0 auto 1.5rem;
+}
+
+.aboutContainer p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  color: #4a5568;
+}
+
+.aboutContainer h3 {
+  color: #2b4c7e;
+  margin: 1.2rem 0 0.6rem;
+}
+
+.aboutContainer ol {
+  padding-left: 1.4rem;
+}
+
+.aboutContainer li {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #4a5568;
+}
+
+/* --- Page Headings --- */
+#page-sets h2 {
+  font-size: 1.6rem;
+  color: #2b4c7e;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+}

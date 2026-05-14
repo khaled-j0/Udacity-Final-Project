@@ -1,0 +1,24 @@
+{
+  "name": "study-night",
+  "version": "1.0.0",
+  "description": "A flashcard study application for organizing and reviewing card sets",
+  "license": "MIT",
+  "type": "module",
+  "source": "src/index.html",
+  "scripts": {
+    "gulp": "node_modules/.bin/gulp",
+    "test": "mocha test/**/*.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "chai": "^4.3.10",
+    "cypress": "^13.6.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "gulp": "^5.0.0",
+    "gulp-cli": "^3.0.0",
+    "gulp-shell": "^0.8.0",
+    "mocha": "^10.2.0",
+    "parcel": "^2.12.0"
+  }
+}

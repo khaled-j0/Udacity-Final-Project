@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#ebf4ff"/>
+
+  <!-- Desk -->
+  <rect x="30" y="130" width="140" height="12" rx="4" fill="#2b4c7e"/>
+
+  <!-- Book stack -->
+  <rect x="50" y="110" width="50" height="10" rx="2" fill="#3a6199"/>
+  <rect x="55" y="100" width="45" height="10" rx="2" fill="#2b4c7e"/>
+  <rect x="60" y="90" width="40" height="10" rx="2" fill="#5a85c0"/>
+
+  <!-- Open book / laptop -->
+  <rect x="90" y="100" width="60" height="30" rx="3" fill="#fff" stroke="#2b4c7e" stroke-width="2"/>
+  <line x1="120" y1="102" x2="120" y2="128" stroke="#2b4c7e" stroke-width="1.5"/>
+
+  <!-- Person silhouette -->
+  <circle cx="120" cy="72" r="14" fill="#2b4c7e"/>
+  <path d="M100 130 Q110 95 120 90 Q130 95 140 130" fill="#2b4c7e"/>
+
+  <!-- Stars / sparkles -->
+  <circle cx="160" cy="50" r="3" fill="#f6c90e"/>
+  <circle cx="170" cy="65" r="2" fill="#f6c90e"/>
+  <circle cx="150" cy="40" r="2" fill="#f6c90e"/>
+</svg>
